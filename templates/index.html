@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block titulo %}Predicción{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h2>Predecir riesgo de rotura</h2>
+  <p class="subtitulo">Describe una alarma. Cada uno de los cuatro modelos calcula la probabilidad de que el equipo se rompa en las próximas 24 horas.</p>
+
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+  <form method="post">
+    <div class="formulario">
+      {% for campo, opciones in campos.items() %}
+      <div class="campo">
+        <label for="{{ campo }}">{{ campo.replace('_', ' ') }}</label>
+        <select name="{{ campo }}" id="{{ campo }}">
+          {% for o in opciones %}
+          <option value="{{ o }}" {% if entrada.get(campo) == o %}selected{% endif %}>{{ o }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+      <div class="campo">
+        <label for="repeticiones">Repeticiones (últimas 72 h)</label>
+        <input type="number" min="0" max="50" name="repeticiones" id="repeticiones" value="{{ entrada.get('repeticiones', 0) }}">
+      </div>
+    </div>
+    <button class="boton" type="submit">Calcular riesgo</button>
+  </form>
+</section>
+
+{% if resultados %}
+<section class="tarjeta">
+  <div class="resumen">
+    <div>
+      <div class="etiqueta">Promedio de los 4 modelos</div>
+      <div class="porcentaje-grande">{{ '%.1f'|format(promedio * 100) }} %</div>
+    </div>
+    <span class="badge nivel-{{ nivel_promedio }}">Riesgo {{ nivel_promedio }}</span>
+  </div>
+
+  <h3>Resultados por modelo</h3>
+  <div class="modelos-grid">
+    {% for r in resultados %}
+    <div class="modelo-card">
+      <p class="nombre">{{ r.modelo }}</p>
+      <p class="porcentaje">{{ '%.1f'|format(r.probabilidad * 100) }} %</p>
+      <div class="barra-grande">
+        <div class="relleno nivel-{{ r.nivel }}" style="width: {{ (r.probabilidad * 100)|round(1) }}%"></div>
+      </div>
+      <div class="pie-card">
+        <span class="badge nivel-{{ r.nivel }}">{{ r.nivel }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="nota">Los niveles se calculan con los umbrales definidos en config.py (Medio desde 40 %, Alto desde 55 %).</p>
+</section>
+{% endif %}
+{% endblock %}

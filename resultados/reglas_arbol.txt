@@ -1,0 +1,148 @@
+|--- cat__severidad_menor <= 0.50
+|   |--- cat__severidad_crítica <= 0.50
+|   |   |--- num__repeticiones <= 0.13
+|   |   |   |--- cat__tipo_alarma_Temperatura <= 0.50
+|   |   |   |   |--- cat__zona_Z7 <= 0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Energía <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__tipo_alarma_Energía >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__zona_Z7 >  0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Tarjeta/Hardware <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__tipo_alarma_Tarjeta/Hardware >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- cat__tipo_alarma_Temperatura >  0.50
+|   |   |   |   |--- cat__zona_Z3 <= 0.50
+|   |   |   |   |   |--- cat__urgencia_alta <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__urgencia_alta >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__zona_Z3 >  0.50
+|   |   |   |   |   |--- cat__urgencia_media <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__urgencia_media >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |--- num__repeticiones >  0.13
+|   |   |   |--- cat__tipo_alarma_Tarjeta/Hardware <= 0.50
+|   |   |   |   |--- cat__causa_probable_Saturación de tráfico <= 0.50
+|   |   |   |   |   |--- cat__causa_probable_Sobrecalentamiento <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__causa_probable_Sobrecalentamiento >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__causa_probable_Saturación de tráfico >  0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Energía <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__tipo_alarma_Energía >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- cat__tipo_alarma_Tarjeta/Hardware >  0.50
+|   |   |   |   |--- cat__urgencia_alta <= 0.50
+|   |   |   |   |   |--- cat__causa_probable_Saturación de tráfico <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__causa_probable_Saturación de tráfico >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__urgencia_alta >  0.50
+|   |   |   |   |   |--- num__repeticiones <= 1.66
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- num__repeticiones >  1.66
+|   |   |   |   |   |   |--- class: 1
+|   |--- cat__severidad_crítica >  0.50
+|   |   |--- cat__urgencia_media <= 0.50
+|   |   |   |--- num__repeticiones <= 0.13
+|   |   |   |   |--- cat__zona_Z5 <= 0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Energía <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__tipo_alarma_Energía >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__zona_Z5 >  0.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- num__repeticiones >  0.13
+|   |   |   |   |--- cat__tipo_alarma_Temperatura <= 0.50
+|   |   |   |   |   |--- cat__zona_Z5 <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__zona_Z5 >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__tipo_alarma_Temperatura >  0.50
+|   |   |   |   |   |--- cat__zona_Z2 <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__zona_Z2 >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |--- cat__urgencia_media >  0.50
+|   |   |   |--- num__repeticiones <= 1.66
+|   |   |   |   |--- cat__tipo_alarma_Energía <= 0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Enlace de fibra óptica <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__tipo_alarma_Enlace de fibra óptica >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cat__tipo_alarma_Energía >  0.50
+|   |   |   |   |   |--- num__repeticiones <= 0.13
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- num__repeticiones >  0.13
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- num__repeticiones >  1.66
+|   |   |   |   |--- class: 1
+|--- cat__severidad_menor >  0.50
+|   |--- num__repeticiones <= 0.13
+|   |   |--- cat__urgencia_alta <= 0.50
+|   |   |   |--- cat__causa_probable_Degradación de componente <= 0.50
+|   |   |   |   |--- cat__zona_Z4 <= 0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Temperatura <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__tipo_alarma_Temperatura >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cat__zona_Z4 >  0.50
+|   |   |   |   |   |--- cat__causa_probable_Error de configuración <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__causa_probable_Error de configuración >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |--- cat__causa_probable_Degradación de componente >  0.50
+|   |   |   |   |--- cat__tipo_alarma_Software <= 0.50
+|   |   |   |   |   |--- cat__zona_Z3 <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__zona_Z3 >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cat__tipo_alarma_Software >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |--- cat__urgencia_alta >  0.50
+|   |   |   |--- cat__tipo_alarma_Energía <= 0.50
+|   |   |   |   |--- cat__causa_probable_Degradación de componente <= 0.50
+|   |   |   |   |   |--- cat__causa_probable_Error de configuración <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__causa_probable_Error de configuración >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cat__causa_probable_Degradación de componente >  0.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- cat__tipo_alarma_Energía >  0.50
+|   |   |   |   |--- class: 1
+|   |--- num__repeticiones >  0.13
+|   |   |--- cat__tipo_alarma_Temperatura <= 0.50
+|   |   |   |--- num__repeticiones <= 1.66
+|   |   |   |   |--- cat__urgencia_alta <= 0.50
+|   |   |   |   |   |--- cat__zona_Z4 <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__zona_Z4 >  0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cat__urgencia_alta >  0.50
+|   |   |   |   |   |--- cat__tipo_alarma_Tarjeta/Hardware <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__tipo_alarma_Tarjeta/Hardware >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- num__repeticiones >  1.66
+|   |   |   |   |--- cat__tipo_alarma_Comunicación <= 0.50
+|   |   |   |   |   |--- cat__zona_Z3 <= 0.50
+|   |   |   |   |   |   |--- class: 0
+|   |   |   |   |   |--- cat__zona_Z3 >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- cat__tipo_alarma_Comunicación >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |--- cat__tipo_alarma_Temperatura >  0.50
+|   |   |   |--- num__repeticiones <= 1.66
+|   |   |   |   |--- cat__urgencia_baja <= 0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- cat__urgencia_baja >  0.50
+|   |   |   |   |   |--- cat__causa_probable_Error de configuración <= 0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- cat__causa_probable_Error de configuración >  0.50
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |--- num__repeticiones >  1.66
+|   |   |   |   |--- class: 1

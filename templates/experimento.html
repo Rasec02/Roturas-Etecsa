@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titulo %}Experimento{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h2>Comparación de modelos</h2>
+  <p class="subtitulo">Mejor modelo en el conjunto de prueba según F1: <strong>{{ mejor }}</strong></p>
+
+  {% if mejor_fila %}
+  <div class="kpis">
+    <div class="kpi"><div class="valor">{{ '%.3f'|format(mejor_fila.f1) }}</div><div class="etiqueta">F1</div></div>
+    <div class="kpi"><div class="valor">{{ '%.3f'|format(mejor_fila.precision) }}</div><div class="etiqueta">Precisión</div></div>
+    <div class="kpi"><div class="valor">{{ '%.3f'|format(mejor_fila.recall) }}</div><div class="etiqueta">Recall</div></div>
+    <div class="kpi"><div class="valor">{{ '%.3f'|format(mejor_fila.auc_roc) }}</div><div class="etiqueta">AUC-ROC</div></div>
+    <div class="kpi"><div class="valor">{{ '%.1f'|format(mejor_fila.anticipacion_media_h) }} h</div><div class="etiqueta">Anticipación media</div></div>
+  </div>
+  {% endif %}
+</section>
+
+<section class="tarjeta">
+  <h2>Conjunto de prueba (holdout)</h2>
+  <p class="subtitulo">Métricas sobre datos no usados para entrenar.</p>
+  {% if metricas %}
+  <div class="tabla-contenedor">
+    <table class="tabla-metricas">
+      <thead><tr>{% for k in metricas[0].keys() %}<th>{{ k.replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for fila in metricas %}
+        <tr>{% for v in fila.values() %}<td class="num">{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Aún no hay resultados. Ejecuta <code>python experimento.py</code>.</p>
+  {% endif %}
+
+  <h3>Validación cruzada (5 folds)</h3>
+  {% if cv %}
+  <div class="tabla-contenedor">
+    <table class="tabla-metricas">
+      <thead><tr>{% for k in cv[0].keys() %}<th>{{ k.replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for fila in cv %}
+        <tr>{% for v in fila.values() %}<td class="num">{{ v }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+
+<section class="tarjeta">
+  <h2>Gráfica comparativa</h2>
+  <img class="grafica" src="{{ url_for('resultados_archivo', archivo='comparacion_modelos.png') }}" alt="Comparación de modelos">
+</section>
+
+<section class="tarjeta">
+  <h2>Reglas aprendidas por el árbol de decisión</h2>
+  <p class="subtitulo">Cada línea es una condición; las hojas indican la clase predicha. Son las reglas que el modelo usa para decidir.</p>
+  <pre>{{ reglas or 'Sin datos todavía.' }}</pre>
+</section>
+{% endblock %}

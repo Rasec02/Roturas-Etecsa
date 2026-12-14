@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block titulo %}Ranking{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h2>Ranking de equipos por riesgo</h2>
+  <p class="subtitulo">Calculado sobre el conjunto de prueba, datos que no se usaron para entrenar. El riesgo medio es el promedio de las probabilidades de las alarmas de cada equipo.</p>
+
+  <form method="get" class="formulario" style="grid-template-columns: minmax(240px, 380px);">
+    <div class="campo">
+      <label for="modelo">Modelo</label>
+      <select name="modelo" id="modelo" onchange="this.form.submit()">
+        {% for m in modelos %}
+        <option value="{{ m }}" {% if m == modelo %}selected{% endif %}>{{ m }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <noscript><button class="boton" type="submit">Ver ranking</button></noscript>
+  </form>
+</section>
+
+<section class="tarjeta">
+  <div class="tabla-contenedor">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Equipo</th><th>Zona</th><th>Alarmas</th><th>Críticas</th>
+          <th>Riesgo medio</th><th>Nivel</th><th>Roturas reales (24 h)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in tabla %}
+        <tr>
+          <td><span class="posicion {{ 'top' if loop.index <= 3 }}">{{ loop.index }}</span></td>
+          <td class="codigo">{{ r.equipo }}</td>
+          <td>{{ r.zona }}</td>
+          <td class="num">{{ r.alarmas }}</td>
+          <td class="num">{{ r.criticas }}</td>
+          <td class="num">
+            <span class="barra"><span class="relleno nivel-{{ r.nivel }} " style="display:block;width: {{ (r.prob_media * 100)|round(1) }}%"></span></span>
+            {{ '%.1f'|format(r.prob_media * 100) }} %
+          </td>
+          <td><span class="badge nivel-{{ r.nivel }}">{{ r.nivel }}</span></td>
+          <td class="num">{{ '%.1f'|format(r.tasa_roturas_reales * 100) }} %</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
